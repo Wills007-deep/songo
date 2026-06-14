@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport – Jeu Songho (Version Locale)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; font-size:11pt; color:#1a1a2e; line-height:1.7; background:#fff; }
+  
+  .cover { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%); color:#fff; text-align:center; padding:3cm; page-break-after:always; }
+  .cover-badge { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); border-radius:30px; padding:0.4rem 1.2rem; font-size:9pt; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:2rem; color:#c9a84c; }
+  .cover h1 { font-family:'IM Fell English',serif; font-size:32pt; font-weight:400; margin-bottom:0.5rem; line-height:1.2; }
+  .cover h2 { font-size:16pt; font-weight:300; color:rgba(255,255,255,0.7); margin-bottom:3rem; }
+  .cover-divider { width:80px; height:2px; background:#c9a84c; margin:2rem auto; }
+  .cover-info { font-size:11pt; line-height:2; color:rgba(255,255,255,0.85); }
+  .cover-info strong { color:#fff; }
+
+  .page { padding:2cm 2.5cm; max-width:21cm; margin:0 auto; }
+  
+  h1.section-title { font-family:'IM Fell English',serif; font-size:22pt; color:#0f3460; border-bottom:3px solid #c9a84c; padding-bottom:0.4rem; margin:2rem 0 1.2rem; }
+  h2 { font-size:14pt; color:#0f3460; margin:1.5rem 0 0.6rem; padding-left:0.8rem; border-left:4px solid #c9a84c; }
+  h3 { font-size:11pt; color:#16213e; margin:1.2rem 0 0.4rem; font-weight:600; }
+  
+  p { margin-bottom:0.8rem; text-align:justify; }
+  ul, ol { margin:0.5rem 0 0.8rem 1.5rem; }
+  li { margin-bottom:0.3rem; }
+  strong { color:#0f3460; }
+
+  .part-header { background:linear-gradient(135deg,#0f3460,#16213e); color:#fff; padding:1.5rem 2rem; margin:2rem -2.5cm; padding-left:2.5cm; }
+  .part-header h2 { color:#c9a84c; border:none; padding:0; font-family:'IM Fell English',serif; font-size:18pt; }
+  .part-header p { color:rgba(255,255,255,0.8); margin:0.3rem 0 0; font-size:10pt; }
+
+  pre { background:#f4f6f9; border:1px solid #dde2eb; border-left:4px solid #0f3460; border-radius:4px; padding:1rem 1.2rem; font-family:'Courier New',monospace; font-size:9pt; line-height:1.5; overflow:hidden; white-space:pre-wrap; margin:0.8rem 0; color:#1a1a2e; }
+
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:10pt; }
+  thead tr { background:#0f3460; color:#fff; }
+  th { padding:0.6rem 0.8rem; text-align:left; font-weight:600; }
+  tbody tr:nth-child(even) { background:#f4f6f9; }
+  td { padding:0.5rem 0.8rem; border-bottom:1px solid #dde2eb; }
+
+  .schema { background:#f4f6f9; border:1px solid #dde2eb; border-radius:6px; padding:1.2rem; text-align:center; font-family:'Courier New',monospace; font-size:10pt; margin:0.8rem 0; line-height:1.8; }
+
+  .info-box { background:#eef4ff; border-left:4px solid #0f3460; border-radius:4px; padding:0.8rem 1rem; margin:0.8rem 0; font-size:10pt; }
+
+  .conclusion { background:linear-gradient(135deg,#1a1a2e,#0f3460); color:#fff; padding:2rem; border-radius:8px; margin:2rem 0; }
+  .conclusion h2 { color:#c9a84c; border:none; padding:0; margin-bottom:1rem; }
+  .conclusion p { color:rgba(255,255,255,0.9); }
+  .conclusion li { color:rgba(255,255,255,0.85); }
+
+  @media print {
+    .part-header { margin:2rem -2.5cm; }
+    pre { font-size:8.5pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE DE GARDE -->
+<div class="cover">
+  <div class="cover-badge">Travaux Pratiques – Licence 2 Informatique</div>
+  <h1>Jeu Traditionnel<br>Songho</h1>
+  <h2>Rapport de Projet – Version Locale</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-info">
+    <strong>Étudiant :</strong> Keubou Fotsa Willy<br>
+    <strong>Matricule :</strong> 24F2657<br>
+    <strong>Niveau :</strong> Licence 2 – Informatique<br>
+    <strong>Matière :</strong> Programmation Web<br>
+    <strong>Date :</strong> Juin 2026
+  </div>
+</div>
+
+<!-- CONTENU -->
+<div class="page">
+
+<h1 class="section-title">Introduction</h1>
+<p>Dans le cadre de ce travail pratique, il m'a été demandé de programmer le jeu traditionnel africain <strong>Songho</strong> (famille des Mancalas). Ce document constitue le rapport de la <strong>Version 1 – Locale</strong>, qui permet à deux joueurs de s'affronter sur le même ordinateur, sans serveur.</p>
+<p>Il présente en détail le fonctionnement du jeu, son principe de programmation, les algorithmes utilisés et l'organisation du code source de cette version.</p>
+
+<div class="part-header">
+  <h2>Version Locale</h2>
+  <p>Jeu sur le même écran, deux joueurs, sans serveur</p>
+</div>
+
+<h1 class="section-title">1. Fonctionnement du Jeu</h1>
+
+<h2>1.1 Description générale</h2>
+<p>Le Songho se joue sur un tablier de <strong>14 cases</strong> (trous/puits), organisées en deux rangées de 7 :</p>
+<ul>
+  <li>Rangée du <strong>haut</strong> → Joueur <strong>Nord</strong> (cases 7 à 13 dans le code)</li>
+  <li>Rangée du <strong>bas</strong> → Joueur <strong>Sud</strong> (cases 0 à 6 dans le code)</li>
+</ul>
+<p>Chaque case contient au départ <strong>5 graines</strong>, pour un total de <strong>70 graines</strong>.</p>
+
+<h2>1.2 Déroulement d'un tour</h2>
+<ol>
+  <li>Le joueur actif choisit une case <strong>non vide de son propre camp</strong>.</li>
+  <li>Il ramasse toutes les graines de cette case.</li>
+  <li>Il les distribue <strong>une par une</strong> dans les cases suivantes, en sens <strong>anti-horaire</strong>.</li>
+</ol>
+
+<h2>1.3 La règle du Grenier</h2>
+<p>Si la case choisie contient <strong>plus de 13 graines</strong> :</p>
+<ul>
+  <li>On effectue un <strong>tour complet</strong> sur les 13 autres cases (en sautant la case de départ).</li>
+  <li>Le reste est distribué <strong>uniquement dans le camp adverse</strong>.</li>
+</ul>
+
+<h2>1.4 Captures (prises)</h2>
+<p>Une <strong>prise</strong> est effectuée si la dernière graine tombe dans le camp adverse dans une case qui contient désormais <strong>2, 3 ou 4 graines</strong>, et que ce n'est pas la case d'entrée protégée. La <strong>prise en chaîne</strong> remonte les cases précédentes tant que la condition est satisfaite.</p>
+
+<h2>1.5 Règle de solidarité</h2>
+<p>Si l'adversaire n'a plus de graines, le joueur actif est <strong>obligé</strong> de jouer un coup qui le nourrit. Si possible, il doit donner <strong>7 graines ou plus</strong>. Si aucun coup ne peut nourrir l'adversaire, la partie s'arrête.</p>
+
+<h2>1.6 Conditions de fin de partie</h2>
+<ul>
+  <li>Un joueur atteint <strong>40 graines</strong> capturées → victoire.</li>
+  <li>Il reste <strong>moins de 10 graines</strong> en jeu → le joueur avec le plus de graines gagne (ou match nul si égalité).</li>
+  <li>Un joueur est affamé et ne peut pas être nourri → l'adversaire ramasse les graines restantes.</li>
+</ul>
+
+<h1 class="section-title">2. Principe de la Version Locale</h1>
+<p>La version locale fonctionne <strong>entièrement dans le navigateur web</strong>, sans connexion à un serveur. Tout le code est en <strong>JavaScript</strong> et tourne dans la même page HTML. Les deux joueurs jouent tour à tour sur le même écran. Le programme maintient un <strong>historique des coups</strong> (undo/redo).</p>
+
+<div class="schema">┌────────────────────────────────────────────────────┐
+│              NAVIGATEUR WEB (un seul PC)            │
+│                                                    │
+│   index.html   +   style.css   +   game.js         │
+│                                                    │
+│   Joueur Sud ←───── Tour ─────→ Joueur Nord         │
+└────────────────────────────────────────────────────┘</div>
+
+<h1 class="section-title">3. Algorithmes – Version Locale</h1>
+
+<h2>3.1 Exécuter un coup (applyMove)</h2>
+<pre>FONCTION applyMove(indexCase) :
+    numSeeds ← board[indexCase]   // récupère les graines
+    board[indexCase] ← 0          // vide la case
+
+    SI numSeeds &lt;= 13 :
+        curr ← indexCase
+        POUR k de 0 à numSeeds-1 :
+            curr ← (curr + 1) % 14
+            board[curr]++
+
+    SINON (règle du Grenier) :
+        POUR k de 1 à 13 :
+            board[(indexCase + k) % 14]++
+        rest ← numSeeds - 13
+        POUR k de 0 à rest-1 :
+            board[campAdverse[k % 7]]++
+
+    applyCaptures(curr, currentPlayer)
+    currentPlayer ← joueur suivant
+    checkGameOver()</pre>
+
+<h2>3.2 Captures (applyCaptures)</h2>
+<pre>FONCTION applyCaptures(lastPit, player) :
+    curr ← lastPit
+    TANT QUE curr est dans le camp adverse
+          ET board[curr] ∈ {2, 3, 4}
+          ET curr ≠ case protégée :
+        scores[player] += board[curr]
+        board[curr] ← 0
+        curr ← case précédente</pre>
+
+<h2>3.3 Coups légaux (getLegalMoves)</h2>
+<pre>FONCTION getLegalMoves(player) :
+    mouvements ← cases non vides du camp du joueur
+
+    SI camp adverse entièrement vide :
+        // Solidarité : obligation de nourrir
+        mouvsSolides ← coups donnant ≥ 7 graines à l'adversaire
+        SI mouvsSolides non vide → RETOURNER mouvsSolides
+        SINON → RETOURNER le coup donnant le maximum
+    
+    RETOURNER mouvements</pre>
+
+<h2>3.4 Animation de semaille (animateSow)</h2>
+<pre>FONCTION animateSow(debut, numGraines) :
+    curr ← debut
+    POUR k de 0 à numGraines-1 :
+        curr ← (curr + 1) % 14
+        Attendre 120ms × k
+        Ajouter visuellement une graine dans la case curr
+        Jouer le son "clic bois"
+    Appliquer l'état final</pre>
+
+<h1 class="section-title">4. Organisation du Code – Version Locale</h1>
+
+<table>
+  <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td><strong>local/index.html</strong></td><td>Structure HTML : plateau, panneau de score, modals (règles, fin de partie)</td></tr>
+    <tr><td><strong>local/style.css</strong></td><td>Mise en forme : texture bois en 3D, animations CSS, thème clair/sombre</td></tr>
+    <tr><td><strong>local/game.js</strong></td><td>Moteur complet du jeu en JavaScript</td></tr>
+  </tbody>
+</table>
+
+<h3>Arborescence de local/game.js</h3>
+<pre>game.js (local)
+│
+├── Variables globales
+│   ├── gameState       → { board[14], scores, currentPlayer, gameOver, winner }
+│   ├── historyList[]   → tableau des états passés (undo/redo)
+│   └── audioCtx        → contexte audio Web API
+│
+├── Initialisation (DOMContentLoaded)
+│   ├── initBoardUI()         → génère les 14 cases dans le DOM
+│   ├── saveStateToHistory()  → sauvegarde l'état initial
+│   ├── updateUI()            → affichage initial
+│   └── setupEventListeners() → clics, boutons undo/redo/restart
+│
+├── Moteur de jeu
+│   ├── getLegalMoves()     → liste des coups valides (avec solidarité)
+│   ├── applyMove()         → exécute un coup complet
+│   ├── applyCaptures()     → gère les prises et prises en chaîne
+│   ├── checkGameOver()     → vérifie les conditions de fin
+│   └── simulateMove()      → simule un coup sans modifier l'état
+│
+├── Historique
+│   ├── saveStateToHistory() / undo() / redo()
+│
+├── Interface
+│   ├── updateUI()      → met à jour scores, cases jouables, indicateur de tour
+│   ├── animateSow()    → animation de semaille graine par graine
+│   └── renderSeeds()   → dessine les graines dans une case
+│
+└── Audio
+    ├── playSeedSound()    → son bois à chaque graine posée
+    └── playCaptureSound() → mélodie de capture</pre>
+
+<!-- CONCLUSION -->
+<div class="conclusion">
+  <h2>Conclusion</h2>
+  <p>La version locale du jeu Songho offre une modélisation complète et robuste des règles traditionnelles. En intégrant des fonctionnalités modernes comme l'historique des coups (Annuler/Rétablir) et un moteur audio dynamique via la Web Audio API, cette implémentation s'assure d'être à la fois fidèle au jeu d'origine et agréable pour l'utilisateur.</p>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>

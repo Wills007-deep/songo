@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Songho – Jeu en Ligne</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-logo">Songo</a>
+    <div class="nav-links">
+      <a href="../index.html">← Accueil</a>
+      <a href="#" class="active">En ligne</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-online-dot"></span><span id="nav-online-count" style="font-size:0.78rem;font-weight:500;color:var(--text-muted);margin-left:0.3rem;letter-spacing:0.02em;">0</span>
+      <!-- Bouton Mute -->
+      <button class="theme-toggle" id="btn-mute-toggle" title="Couper le son" aria-label="Basculer le son" style="margin-left: 0.5rem;">
+        <!-- Icône son activé -->
+        <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <!-- Icône son coupé -->
+        <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <!-- Toggle Thème Clair/Sombre -->
+      <button class="theme-toggle" id="btn-theme-toggle" title="Changer de thème" aria-label="Basculer le thème">
+        <svg id="icon-moon" class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="icon-sun" class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" id="btn-rules-nav" title="Règles">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== LOBBY ===================== -->
+  <main class="page-content" id="lobby-screen">
+    <div class="page-eyebrow">Jeu en ligne</div>
+    <h1 class="page-title">Trouver un adversaire.</h1>
+    <div class="card-grid">
+      <a href="#" class="mode-card" id="btn-create-room">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h3>Créer une partie</h3>
+        <p>Obtenez un code à partager avec votre adversaire.</p>
+        <span class="card-arrow">→</span>
+      </a>
+      <a href="#" class="mode-card" id="btn-join-room">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        </div>
+        <h3>Rejoindre</h3>
+        <p>Entrez le code d'une partie existante.</p>
+        <span class="card-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- Liste joueurs en ligne -->
+    <div class="online-list-header" style="margin-top:2rem;">
+      <span>Joueurs en ligne · <span id="online-count">0</span></span>
+      <button class="online-list-header-btn" title="Actualiser" onclick="sendHeartbeat && sendHeartbeat()">↺</button>
+    </div>
+    <div class="online-list-body" id="online-list-body"></div>
+  </main>
+
+  <!-- =========== CRÉER UNE PARTIE =========== -->
+  <main class="page-content" id="create-screen" style="display:none;">
+    <a href="#" class="back-link" id="back-from-create">← Quitter</a>
+    <div class="page-eyebrow">Salle créée</div>
+    <h1 class="page-title">Partagez le code à votre adversaire.</h1>
+
+    <div class="code-box" style="margin-bottom: 1.5rem;">
+      <div class="code-label">Code de la salle</div>
+      <div class="code-value" id="generated-code">------</div>
+    </div>
+
+    <!-- Statut d'attente -->
+    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+      <span class="nav-online-dot" id="lobby-status-dot" style="background: var(--accent-blue);"></span>
+      <span id="lobby-status-text">En attente d'un adversaire...</span>
+    </div>
+
+    <!-- Liste joueurs connectés au même réseau -->
+    <div class="online-list-header">
+      <span>Joueurs en ligne · <span id="online-count-create">0</span></span>
+      <button class="online-list-header-btn" title="Actualiser" onclick="sendHeartbeat && sendHeartbeat()">↺</button>
+    </div>
+    <div class="online-list-body" id="online-list-body-create"></div>
+  </main>
+
+  <!-- =========== REJOINDRE PAR CODE =========== -->
+  <main class="page-content" id="join-screen" style="display:none;">
+    <a href="#" class="back-link" id="back-from-join">← Retour</a>
+    <div class="page-eyebrow">Jeu en ligne</div>
+    <h1 class="page-title">Rejoindre par code.</h1>
+
+    <div class="field-group" style="margin-bottom:1.5rem;">
+      <label for="join-code">Code de la salle</label>
+      <input type="text" id="join-code" class="text-input" placeholder="Ex: 419DP9" maxlength="10">
+    </div>
+    <button class="btn btn-primary" id="btn-confirm-join">Rejoindre →</button>
+  </main>
+
+  <!-- =========== ARÈNE DE JEU =========== -->
+  <main class="page-content" id="game-screen" style="display:none; align-items:center; flex-direction:column;">
+
+    <!-- Barre de score -->
+    <div class="score-bar">
+      <div class="score-player left active" id="panel-nord">
+        <span class="player-name" id="name-nord">Nord</span>
+        <span class="player-turn-circle" id="circle-nord">○</span>
+      </div>
+      <div class="score-player right" id="panel-sud">
+        <span class="player-name" id="name-sud">Sud</span>
+        <span class="player-turn-circle" id="circle-sud">○</span>
+      </div>
+    </div>
+
+    <!-- Plateau -->
+    <div class="board-outer">
+      <div class="board-ear left"><div class="ear-well"></div></div>
+      <div class="board-wrapper">
+        <div class="board-grid">
+          <div class="board-row north" id="row-north"></div>
+          <div class="board-bridge-area">
+            <div class="board-groove left" id="groove-left"></div>
+            <div class="board-logo">AKÔNG</div>
+            <div class="board-groove right" id="groove-right"></div>
+          </div>
+          <div class="board-row south" id="row-south"></div>
+        </div>
+      </div>
+      <div class="board-ear right"><div class="ear-well"></div></div>
+    </div>
+
+    <!-- Indicateur de tour -->
+    <div class="turn-indicator-box" id="turn-box">
+      <span class="turn-dot">●</span>
+      AU TOUR DE <span id="turn-player-name" class="turn-name">–</span>
+    </div>
+
+    <!-- Éléments masqués pour compatibilité JS -->
+    <div style="display:none;">
+      <div id="log-console"></div>
+      <button id="btn-restart"></button>
+      <button id="btn-quit"></button>
+      <button id="btn-rules"></button>
+    </div>
+
+    <!-- Bouton Journal des coups en bas à gauche -->
+    <div class="menu-action-left">
+      <button class="floating-btn" id="btn-toggle-coups" title="Journal des coups">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span class="menu-badge" id="coups-badge" style="display:none;">0</span>
+      </button>
+    </div>
+
+    <!-- Boutons d'actions flottants en bas à droite -->
+    <div class="floating-actions">
+      <!-- Règles -->
+      <button class="floating-btn" id="btn-floating-rules" title="Règles du jeu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </button>
+      <!-- Abandon (drapeau) -->
+      <button class="floating-btn" id="btn-floating-flag" title="Abandonner la partie">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+          <line x1="4" y1="22" x2="4" y2="15"/>
+        </svg>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       PANEL JOURNAL DES COUPS
+  ══════════════════════════════════════════════ -->
+  <div class="coups-panel" id="coups-panel">
+    <div class="coups-panel-header">
+      <span class="coups-panel-title" id="coups-panel-title">COUPS · 0</span>
+      <div class="coups-panel-actions">
+        <button class="coups-panel-btn" id="btn-coups-copy" title="Copier les coups">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+        <button class="coups-panel-btn" id="btn-coups-close" title="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="coups-table-wrapper">
+      <table class="coups-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>NORD</th>
+            <th>SUD</th>
+          </tr>
+        </thead>
+        <tbody id="coups-tbody">
+          <!-- Rempli par JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL ABANDON -->
+  <div class="abandon-modal-overlay" id="abandon-modal">
+    <div class="abandon-modal" id="abandon-step-1">
+      <div class="abandon-label">Abandon</div>
+      <h2 class="abandon-title">Abandonner la partie ?</h2>
+      <p class="abandon-desc">Cette action est irréversible. Votre adversaire remportera la partie.</p>
+      <div class="abandon-confirm-btns">
+        <button class="btn-abandon-cancel" id="btn-abandon-keep">Continuer la partie</button>
+        <button class="btn-abandon-confirm" id="btn-abandon-ok">Oui, abandonner</button>
+      </div>
+      <button class="abandon-back-link" id="btn-abandon-close-x">← Annuler</button>
+    </div>
+  </div>
+
+  <!-- Modal Fin de Partie -->
+  <div id="game-over-modal" class="modal-overlay">
+    <div class="game-over-card">
+      <div class="game-over-label" id="game-over-label">Fin de Partie</div>
+      <div class="game-over-trophy" id="game-over-trophy">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 42c-10 0-18-8-18-18V10h36v14c0 10-8 18-18 18z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M14 14H8a4 4 0 0 0 0 8h6M50 14h6a4 4 0 0 1 0 8h-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 42v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 54h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="game-over-winner" id="winner-name">—</div>
+      <div class="game-over-reason" id="end-reason"></div>
+      <div class="game-over-scores">
+        <div class="game-over-score-col">
+          <span class="game-over-score-label">NORD</span>
+          <span class="game-over-score-val" id="final-score-nord">0</span>
+        </div>
+        <div class="game-over-score-divider"></div>
+        <div class="game-over-score-col">
+          <span class="game-over-score-label">SUD</span>
+          <span class="game-over-score-val" id="final-score-sud">0</span>
+        </div>
+      </div>
+      <div class="game-over-actions">
+        <button class="btn btn-primary" id="btn-play-again">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Règles -->
+  <div id="rules-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2 class="modal-title">Règles du Jeu de Songho</h2>
+      <div class="rules-list">
+        <div><h3>But du Jeu</h3><p>Capturer au moins 40 graines pour gagner.</p></div>
+        <div><h3>Le Plateau</h3><p>Camp Nord : cases N1–N7 (haut). Camp Sud : cases S1–S7 (bas). Circuit anti-horaire.</p></div>
+        <div><h3>Tour de Jeu</h3><p>Prenez toutes les graines d'une de vos cases et semez-les une à une dans le sens anti-horaire.</p></div>
+        <div><h3>Prise Normale</h3><p>La dernière graine tombe dans le camp adverse sur une case à 2, 3 ou 4 graines, hors case protégée.</p></div>
+        <div><h3>Prise en Chaîne</h3><p>Remontez vers l'entrée adverse : chaque case consécutive à 2–4 graines est aussi capturée.</p></div>
+        <div><h3>Règle du Grenier</h3><p>Plus de 13 graines = grenier. Tour complet (13 cases), puis reste uniquement dans le camp adverse.</p></div>
+        <div><h3>Solidarité</h3><p>Si l'adversaire n'a plus de graines, envoyez-lui au moins 7 si possible.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Navigation entre écrans ──
+    const screens = {
+      lobby: document.getElementById('lobby-screen'),
+      create: document.getElementById('create-screen'),
+      join: document.getElementById('join-screen'),
+      game: document.getElementById('game-screen'),
+    };
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.style.display = 'none');
+      screens[name].style.display = (name === 'game') ? 'flex' : 'block';
+    }
+    window.showScreen = showScreen;
+
+    // ── TOGGLE THÈME ──────────────────────────────────
+    const htmlEl = document.documentElement;
+    const btnTheme = document.getElementById('btn-theme-toggle');
+    const iconMoon = document.getElementById('icon-moon');
+    const iconSun  = document.getElementById('icon-sun');
+    const savedTheme = localStorage.getItem('songho-theme') || 'dark';
+    applyTheme(savedTheme);
+    btnTheme.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('songho-theme', theme);
+      if (theme === 'light') { iconMoon.style.display = 'none'; iconSun.style.display = 'block'; }
+      else { iconMoon.style.display = 'block'; iconSun.style.display = 'none'; }
+    }
+
+    // ── MODAL RÈGLES ──────────────────────────────────
+    const rulesModal = document.getElementById('rules-modal');
+    function openRules() { rulesModal.classList.add('open'); }
+    document.getElementById('btn-rules-nav').addEventListener('click', openRules);
+    document.getElementById('btn-floating-rules').addEventListener('click', openRules);
+    document.getElementById('modal-close').addEventListener('click', () => rulesModal.classList.remove('open'));
+    rulesModal.addEventListener('click', e => { if (e.target === rulesModal) rulesModal.classList.remove('open'); });
+
+    // ── MODAL FIN DE PARTIE ───────────────────────────
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      document.getElementById('game-over-modal').classList.remove('open');
+      if (typeof quitRoom === 'function') quitRoom();
+      else window.showScreen('lobby');
+    });
+
+    // ── MODAL ABANDON ─────────────────────────────────
+    const abandonModal = document.getElementById('abandon-modal');
+    document.getElementById('btn-floating-flag').addEventListener('click', () => {
+      if (typeof myRole !== 'undefined' && (myRole === 'sud' || myRole === 'nord')) {
+        abandonModal.classList.add('open');
+      } else {
+        alert("Seuls les joueurs actifs peuvent abandonner la partie.");
+      }
+    });
+    document.getElementById('btn-abandon-keep').addEventListener('click', () => abandonModal.classList.remove('open'));
+    document.getElementById('btn-abandon-close-x').addEventListener('click', () => abandonModal.classList.remove('open'));
+    abandonModal.addEventListener('click', e => { if (e.target === abandonModal) abandonModal.classList.remove('open'); });
+    document.getElementById('btn-abandon-ok').addEventListener('click', () => {
+      abandonModal.classList.remove('open');
+      if (typeof sendAbandonRequest === 'function') sendAbandonRequest();
+    });
+
+    // ── PANEL JOURNAL DES COUPS ───────────────────────
+    const coupsPanel = document.getElementById('coups-panel');
+    const coupsTbody = document.getElementById('coups-tbody');
+    const coupsTitle = document.getElementById('coups-panel-title');
+    const coupsBadge = document.getElementById('coups-badge');
+
+    window.coupsLog = [];
+    window.lastSeenCount = 0;
+
+    document.getElementById('btn-toggle-coups').addEventListener('click', () => {
+      coupsPanel.classList.toggle('open');
+      if (coupsPanel.classList.contains('open')) {
+        window.lastSeenCount = window.coupsLog.length * 2;
+        coupsBadge.style.display = 'none';
+        renderCoupsTable();
+      }
+    });
+    document.getElementById('btn-coups-close').addEventListener('click', () => {
+      coupsPanel.classList.remove('open');
+    });
+    document.getElementById('btn-coups-copy').addEventListener('click', () => {
+      const lines = window.coupsLog.map((c,i) => `${i+1}. Nord:${c.nord||'-'} / Sud:${c.sud||'-'}`).join('\n');
+      navigator.clipboard.writeText(lines).catch(() => {});
+    });
+
+    function renderCoupsTable() {
+      coupsTbody.innerHTML = '';
+      window.coupsLog.forEach((c, i) => {
+        const tr = document.createElement('tr');
+        if (i === window.coupsLog.length - 1) tr.className = 'active-row';
+        tr.innerHTML = `<td>${i+1}.</td><td>${c.nord || ''}</td><td>${c.sud || ''}</td>`;
+        coupsTbody.appendChild(tr);
+      });
+      const wrapper = coupsPanel.querySelector('.coups-table-wrapper');
+      if (wrapper) wrapper.scrollTop = wrapper.scrollHeight;
+      coupsTitle.textContent = `COUPS · ${window.coupsLog.length}`;
+    }
+
+    // Hook appelé par game.js lors de chaque mise à jour
+    window.onMovesUpdated = function(moves) {
+      window.coupsLog = [];
+      let currentPair = null;
+      moves.forEach(move => {
+        if (move.player === 'nord') {
+          currentPair = { nord: move.label, sud: '' };
+          window.coupsLog.push(currentPair);
+        } else {
+          if (currentPair && !currentPair.sud) {
+            currentPair.sud = move.label;
+          } else {
+            currentPair = { nord: '', sud: move.label };
+            window.coupsLog.push(currentPair);
+          }
+        }
+      });
+
+      const totalMoves = moves.length;
+      const unseenCount = totalMoves - window.lastSeenCount;
+      if (unseenCount > 0 && !coupsPanel.classList.contains('open')) {
+        coupsBadge.textContent = unseenCount;
+        coupsBadge.style.display = 'flex';
+      } else if (coupsPanel.classList.contains('open')) {
+        window.lastSeenCount = totalMoves;
+        coupsBadge.style.display = 'none';
+      } else if (totalMoves === 0) {
+        window.lastSeenCount = 0;
+        coupsBadge.style.display = 'none';
+      }
+
+      if (coupsPanel.classList.contains('open')) renderCoupsTable();
+    };
+  </script>
+  <script src="game.js"></script>
+</body>
+</html>

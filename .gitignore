@@ -1,0 +1,10 @@
+# Ignorer le dossier contenant les fichiers de salons de jeu (.json)
+games/
+local/games/
+distant/games/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+.gemini/
+.env

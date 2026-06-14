@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport – Jeu Songho (Version Distante)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; font-size:11pt; color:#1a1a2e; line-height:1.7; background:#fff; }
+  
+  .cover { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%); color:#fff; text-align:center; padding:3cm; page-break-after:always; }
+  .cover-badge { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.3); border-radius:30px; padding:0.4rem 1.2rem; font-size:9pt; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:2rem; color:#c9a84c; }
+  .cover h1 { font-family:'IM Fell English',serif; font-size:32pt; font-weight:400; margin-bottom:0.5rem; line-height:1.2; }
+  .cover h2 { font-size:16pt; font-weight:300; color:rgba(255,255,255,0.7); margin-bottom:3rem; }
+  .cover-divider { width:80px; height:2px; background:#c9a84c; margin:2rem auto; }
+  .cover-info { font-size:11pt; line-height:2; color:rgba(255,255,255,0.85); }
+  .cover-info strong { color:#fff; }
+
+  .page { padding:2cm 2.5cm; max-width:21cm; margin:0 auto; }
+  
+  h1.section-title { font-family:'IM Fell English',serif; font-size:22pt; color:#0f3460; border-bottom:3px solid #c9a84c; padding-bottom:0.4rem; margin:2rem 0 1.2rem; }
+  h2 { font-size:14pt; color:#0f3460; margin:1.5rem 0 0.6rem; padding-left:0.8rem; border-left:4px solid #c9a84c; }
+  h3 { font-size:11pt; color:#16213e; margin:1.2rem 0 0.4rem; font-weight:600; }
+  
+  p { margin-bottom:0.8rem; text-align:justify; }
+  ul, ol { margin:0.5rem 0 0.8rem 1.5rem; }
+  li { margin-bottom:0.3rem; }
+  strong { color:#0f3460; }
+
+  .part-header { background:linear-gradient(135deg,#0f3460,#16213e); color:#fff; padding:1.5rem 2rem; margin:2rem -2.5cm; padding-left:2.5cm; }
+  .part-header h2 { color:#c9a84c; border:none; padding:0; font-family:'IM Fell English',serif; font-size:18pt; }
+  .part-header p { color:rgba(255,255,255,0.8); margin:0.3rem 0 0; font-size:10pt; }
+
+  pre { background:#f4f6f9; border:1px solid #dde2eb; border-left:4px solid #0f3460; border-radius:4px; padding:1rem 1.2rem; font-family:'Courier New',monospace; font-size:9pt; line-height:1.5; overflow:hidden; white-space:pre-wrap; margin:0.8rem 0; color:#1a1a2e; }
+
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:10pt; }
+  thead tr { background:#0f3460; color:#fff; }
+  th { padding:0.6rem 0.8rem; text-align:left; font-weight:600; }
+  tbody tr:nth-child(even) { background:#f4f6f9; }
+  td { padding:0.5rem 0.8rem; border-bottom:1px solid #dde2eb; }
+
+  .schema { background:#f4f6f9; border:1px solid #dde2eb; border-radius:6px; padding:1.2rem; text-align:center; font-family:'Courier New',monospace; font-size:10pt; margin:0.8rem 0; line-height:1.8; }
+
+  .info-box { background:#eef4ff; border-left:4px solid #0f3460; border-radius:4px; padding:0.8rem 1rem; margin:0.8rem 0; font-size:10pt; }
+
+  .conclusion { background:linear-gradient(135deg,#1a1a2e,#0f3460); color:#fff; padding:2rem; border-radius:8px; margin:2rem 0; }
+  .conclusion h2 { color:#c9a84c; border:none; padding:0; margin-bottom:1rem; }
+  .conclusion p { color:rgba(255,255,255,0.9); }
+  .conclusion li { color:rgba(255,255,255,0.85); }
+
+  @media print {
+    .part-header { margin:2rem -2.5cm; }
+    pre { font-size:8.5pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE DE GARDE -->
+<div class="cover">
+  <div class="cover-badge">Travaux Pratiques – Licence 2 Informatique</div>
+  <h1>Jeu Traditionnel<br>Songho</h1>
+  <h2>Rapport de Projet – Version Distante</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-info">
+    <strong>Étudiant :</strong> Keubou Fotsa Willy<br>
+    <strong>Matricule :</strong> 24F2657<br>
+    <strong>Niveau :</strong> Licence 2 – Informatique<br>
+    <strong>Matière :</strong> Programmation Web<br>
+    <strong>Date :</strong> Juin 2026
+  </div>
+</div>
+
+<!-- CONTENU -->
+<div class="page">
+
+<h1 class="section-title">Introduction</h1>
+<p>Dans le cadre de ce travail pratique, il m'a été demandé de programmer le jeu traditionnel africain <strong>Songho</strong> (famille des Mancalas). Ce document constitue le rapport de la <strong>Version 2 – Distante</strong>, qui permet à deux joueurs connectés au même réseau Wi-Fi local de s'affronter en temps réel sur deux machines distinctes.</p>
+<p>Il présente en détail le fonctionnement du jeu à distance, le principe d'architecture Client-Serveur, les algorithmes de synchronisation et d'échange de données utilisés, ainsi que l'organisation du code source de cette version.</p>
+
+<div class="part-header">
+  <h2>Version Distante</h2>
+  <p>Jeu en réseau Wi-Fi local, deux machines, architecture Client-Serveur</p>
+</div>
+
+<h1 class="section-title">1. Fonctionnement du Jeu à Distance</h1>
+<p>Les règles du jeu restent identiques à celles de la version locale (graines, semailles, captures, grenier, solidarité). La différence majeure réside dans la gestion des sessions de jeu en ligne.</p>
+
+<h2>1.1 Déroulement d'une partie en ligne</h2>
+<ol>
+  <li>Le <strong>Joueur 1</strong> ouvre le jeu et clique sur « Créer une partie ». Un code unique à 6 lettres (ex: <code>PPHSHY</code>) est généré.</li>
+  <li>Le <strong>Joueur 2</strong>, connecté au même réseau, voit le joueur dans sa liste ou saisit le code et clique sur « Rejoindre ».</li>
+  <li>Dès que les deux joueurs sont connectés, la transition vers le plateau de jeu s'effectue automatiquement chez chacun.</li>
+  <li>Le serveur valide les coups joués, met à jour le statut et synchronise l'affichage des deux joueurs.</li>
+</ol>
+
+<h2>1.2 Rôles</h2>
+<table>
+  <thead><tr><th>Rôle</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Nord (Moi)</strong></td><td>Créateur de la partie – rangée du haut</td></tr>
+    <tr><td><strong>Sud (Moi)</strong></td><td>Joueur qui a rejoint – rangée du bas</td></tr>
+    <tr><td><strong>Spectateur</strong></td><td>Troisième joueur ou plus – observe la partie sans jouer</td></tr>
+  </tbody>
+</table>
+
+<h1 class="section-title">2. Principe de la Version Distante</h1>
+<p>La version distante repose sur une architecture <strong>Client-Serveur</strong> avec des requêtes HTTP asynchrones (AJAX via l'API <code>fetch()</code> de JavaScript) :</p>
+
+<div class="schema">Joueur 1 (Navigateur)       Joueur 2 (Navigateur)
+       │                           │
+       │   Requêtes AJAX (fetch)   │
+       ▼                           ▼
+┌──────────────────────────────────────────┐
+│         Serveur Apache + PHP (XAMPP)     │
+│   api.php → Moteur du jeu en PHP         │
+│   Persistance : fichiers JSON (games/)   │
+└──────────────────────────────────────────┘</div>
+
+<ul>
+  <li>Le <strong>client (navigateur)</strong> agit comme une interface d'affichage et de capture des clics.</li>
+  <li>Le <strong>serveur PHP</strong> centralise la logique métier (moteur du jeu) et valide chaque coup avant de le sauvegarder.</li>
+  <li>La persistance de l'état de la partie est gérée à l'aide de fichiers JSON dynamiques créés dans le dossier `/games/`.</li>
+  <li>Pour assurer le temps réel sans protocoles complexes (WebSockets), les clients effectuent un **polling** (requêtes régulières) toutes les **500ms** pour récupérer le dernier état.</li>
+</ul>
+
+<h1 class="section-title">3. Algorithmes – Version Distante</h1>
+
+<h2>3.1 Heartbeat – Présence réseau (Wi-Fi)</h2>
+<pre>TOUTES LES 3 SECONDES :
+    GET api.php?action=heartbeat&player_id=...&username=...&game_id=...
+
+    Serveur :
+        Lire active_players.json
+        Supprimer joueurs inactifs (> 8 secondes)
+        Ajouter/mettre à jour le joueur courant
+        Retourner la liste des joueurs actifs
+
+    Client :
+        Afficher la liste dans "Joueurs en ligne"
+        Mettre à jour le compteur dans la barre de navigation</pre>
+
+<h2>3.2 Création et rejointe d'une partie</h2>
+<pre>─── CRÉER ───
+code ← 6 caractères aléatoires (ex: "PPHSHY")
+gameId ← code
+POST api.php?action=register_player&role=nord
+Afficher l'écran d'attente avec le code
+Démarrer pollLobby() → toutes les 1,5 secondes
+
+─── REJOINDRE ───
+gameId ← code
+POST api.php?action=register_player&role=sud
+SI succès → entrer dans l'arène comme Joueur Sud
+SINON     → entrer comme Spectateur</pre>
+
+<h2>3.3 Détection de l'adversaire (pollLobby)</h2>
+<pre>TOUTES LES 1,5 SECONDES :
+    GET api.php?action=get_state&game_id=...
+    
+    SI state.players.nord != null ET state.players.sud != null :
+        Arrêter le polling du salon
+        Afficher "Adversaire trouvé – démarrage..."
+        Après 600ms → afficher l'interface de jeu</pre>
+
+<h2>3.4 Synchronisation en jeu (pollGameRoom)</h2>
+<pre>TOUTES LES 500ms :
+    GET api.php?action=get_state&game_id=...
+    
+    SI état différent du dernier état reçu :
+        SI c'est un coup adverse → rejouer l'animation
+        Appliquer le nouvel état à l'interface
+        Mettre à jour les scores et l'indicateur de tour
+    
+    SI state.gameOver == true :
+        SI j'ai gagné → afficher "Vous avez gagné !"
+        SINON         → afficher "Joueur [Nom] gagne !"</pre>
+
+<h2>3.5 Envoi d'un coup (AJAX POST)</h2>
+<pre>Quand le joueur clique sur une case :
+    SI ce n'est pas mon tour OU case non jouable → ignorer
+    
+    SINON :
+        POST api.php?action=play_move&game_id=...
+            Corps : { player: monRole, pit: indexCase, player_id: ... }
+        
+        Recevoir le nouvel état du serveur
+        Appliquer l'animation + l'état final à l'interface</pre>
+
+<h1 class="section-title">4. Organisation du Code – Version Distante</h1>
+
+<table>
+  <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td><strong>distant/index.html</strong></td><td>Interface HTML : lobby, écrans de création/rejointe, plateau, modals</td></tr>
+    <tr><td><strong>distant/style.css</strong></td><td>Même charte visuelle que la version locale, adaptée au multijoueur</td></tr>
+    <tr><td><strong>distant/game.js</strong></td><td>Contrôleur client : lobby, polling, envoi de coups, synchronisation UI</td></tr>
+    <tr><td><strong>distant/api.php</strong></td><td>Serveur : moteur de jeu PHP, gestion des salons, persistance JSON</td></tr>
+  </tbody>
+</table>
+
+<h3>Arborescence de distant/game.js</h3>
+<pre>game.js (distant)
+│
+├── Variables globales
+│   ├── gameId, myRole, playerId, myUsername
+│   ├── pollInterval, lastServerState
+│
+├── Initialisation (DOMContentLoaded)
+│   ├── Génération playerId (sessionStorage) et myUsername (localStorage)
+│   ├── initBoardUI() / setupLobbyEvents() / setupGameEvents()
+│   └── Démarrage heartbeat toutes les 3s
+│
+├── Matchmaking (Lobby)
+│   ├── sendHeartbeat()        → signal de présence Wi-Fi
+│   ├── renderOnlinePlayers()  → liste des joueurs connectés
+│   ├── registerRole()         → s'enregistrer comme Nord ou Sud
+│   ├── pollLobby()            → attente de l'adversaire
+│   └── enterGameArena()       → transition vers le jeu
+│
+├── Jeu en cours
+│   ├── pollGameRoom()         → synchronisation toutes les 500ms
+│   ├── syncWithServerState()  → applique l'état reçu + fin de partie
+│   ├── syncUI()               → met à jour l'affichage
+│   └── animateSow()           → animation de semaille
+│
+└── Audio (identique à la version locale)</pre>
+
+<h3>Arborescence de distant/api.php</h3>
+<pre>api.php
+│
+├── Configuration : Headers CORS, répertoire /games/
+├── loadGameState() / saveGameState()
+│
+├── Moteur de jeu PHP
+│   ├── getLegalMoves()   → coups légaux (solidarité incluse)
+│   ├── simulateMove()    → simulation sans modification
+│   ├── applyMove()       → exécution complète d'un coup
+│   ├── applyCaptures()   → prises et prises en chaîne
+│   └── checkGameOver()   → détection de fin de partie
+│
+└── Routeur d'actions
+    ├── get_state        → lire l'état d'une partie
+    ├── heartbeat        → enregistrer la présence réseau
+    ├── register_player  → rejoindre en tant que Nord ou Sud
+    ├── leave_role       → quitter son rôle
+    ├── play_move        → jouer un coup
+    └── restart          → réinitialiser la partie</pre>
+
+<h1 class="section-title">5. Guide de Déploiement XAMPP</h1>
+<ol>
+  <li>Copier le dossier <code>songho</code> dans <code>/opt/lampp/htdocs/</code> (Linux) ou <code>C:\xampp\htdocs\</code> (Windows).</li>
+  <li>Créer le dossier de stockage et lui donner les droits d'écriture :<br>
+    <code>sudo mkdir -p /opt/lampp/htdocs/songho/games &amp;&amp; sudo chmod 777 /opt/lampp/htdocs/songho/games</code>
+  </li>
+  <li>Démarrer le service <strong>Apache</strong> depuis le panneau de contrôle XAMPP.</li>
+  <li><strong>Machine serveur :</strong> <code>http://localhost/songho/</code></li>
+  <li><strong>Machine cliente :</strong> <code>http://[IP_du_serveur]/songho/</code> (ex : <code>http://192.168.1.5/songho/</code>)</li>
+</ol>
+
+<div class="info-box">
+  <strong>Note :</strong> Les deux machines doivent être connectées au même réseau local (Wi-Fi). Pour prouver le déploiement au professeur, montrez l'adresse IP locale dans la barre d'adresse du navigateur client et le statut « Running » du serveur Apache sur l'interface de XAMPP.
+</div>
+
+<!-- CONCLUSION -->
+<div class="conclusion">
+  <h2>Conclusion</h2>
+  <p>L'implémentation de la version distante a permis d'aborder des problématiques réseaux complexes en programmation web, notamment la persistance des données sur un serveur (PHP/JSON), l'échange de messages asynchrones (AJAX) et la gestion de la synchronisation d'état en temps réel via des méthodes de polling.</p>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>
